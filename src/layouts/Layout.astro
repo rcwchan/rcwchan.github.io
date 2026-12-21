@@ -6,7 +6,7 @@ interface Props {
   title?: string;
 }
 const { title } = Astro.props;
-const pageTitle = title ? `${title} | Rachel C. W. Chan` : 'Rachel C. W. Chan';
+const pageTitle = title ? `${title} | Rachel Chan` : 'Rachel Chan';
 
 const nav = [
   { href: '/', label: 'About' },
@@ -24,7 +24,7 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{pageTitle}</title>
-    <meta name="description" content="Rachel C. W. Chan: computer vision and machine learning engineer." />
+    <meta name="description" content="Rachel's website" />
     <link rel="icon" href="/images/favicon.jpg" />
     <meta name="color-scheme" content="light dark" />
     <!-- Apply the saved theme before the page paints, to avoid a flash. -->
@@ -39,10 +39,10 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
     <div class="shell">
       <aside class="sidebar">
         <a href="/" class="profile" aria-label="Home">
-          <img src="/images/profile.jpg" alt="Photo of Rachel C. W. Chan" width="112" height="112" />
+          <img src="/images/profile.jpg" alt="photo" width="112" height="112" />
         </a>
         <div class="id">
-          <div class="name">Rachel C. W. Chan</div>
+          <div class="name">Rachel Chan</div>
           <div class="role">
             Computer Vision Engineer<br />
             <a href="https://research.sony/">Sony Research</a>, Tokyo
