@@ -1,0 +1,100 @@
+---
+import '@fontsource-variable/inter';
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+}
+const { title } = Astro.props;
+const pageTitle = title ? `${title} | Rachel C. W. Chan` : 'Rachel C. W. Chan';
+
+const nav = [
+  { href: '/', label: 'About' },
+  { href: '/experience/', label: 'Experience' },
+  { href: '/education/', label: 'Education' },
+  { href: '/publications/', label: 'Publications' },
+];
+const path = Astro.url.pathname;
+const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content="Rachel C. W. Chan: computer vision and machine learning engineer." />
+    <link rel="icon" href="/images/favicon.jpg" />
+    <meta name="color-scheme" content="light dark" />
+    <!-- Apply the saved theme before the page paints, to avoid a flash. -->
+    <script is:inline>
+      try {
+        var t = localStorage.getItem('theme');
+        if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div class="shell">
+      <aside class="sidebar">
+        <a href="/" class="profile" aria-label="Home">
+          <img src="/images/profile.jpg" alt="Photo of Rachel C. W. Chan" width="112" height="112" />
+        </a>
+        <div class="id">
+          <div class="name">Rachel C. W. Chan</div>
+          <div class="role">
+            Computer Vision Engineer<br />
+            <a href="https://research.sony/">Sony Research</a>, Tokyo
+          </div>
+        </div>
+        <nav aria-label="Sections" class="nav">
+          {
+            nav.map((item) => (
+              <a href={item.href} aria-current={isActive(item.href) ? 'page' : undefined}>
+                {item.label}
+              </a>
+            ))
+          }
+        </nav>
+        <div class="links">
+          <a href="https://github.com/rcwchan">GitHub</a>
+          <a href="https://scholar.google.ca/citations?user=sN1NTD4AAAAJ">Google Scholar</a>
+        </div>
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode">
+          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path>
+          </svg>
+          <span id="theme-label">Dark mode</span>
+        </button>
+      </aside>
+      <main class="content">
+        <slot />
+      </main>
+    </div>
+    <script is:inline>
+      (function () {
+        var root = document.documentElement;
+        var btn = document.getElementById('theme-toggle');
+        var label = document.getElementById('theme-label');
+        function isDark() {
+          var t = root.dataset.theme;
+          if (t === 'dark') return true;
+          if (t === 'light') return false;
+          return window.matchMedia('(prefers-color-scheme: dark)').matches;
+        }
+        function sync() {
+          label.textContent = isDark() ? 'Light mode' : 'Dark mode';
+        }
+        btn.addEventListener('click', function () {
+          var next = isDark() ? 'light' : 'dark';
+          root.dataset.theme = next;
+          try { localStorage.setItem('theme', next); } catch (e) {}
+          sync();
+        });
+        window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', sync);
+        sync();
+      })();
+    </script>
+  </body>
+</html>
